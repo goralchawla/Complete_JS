@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: #212121; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh;">
+    <div class="center">
+        <div id="banner" style="margin-bottom: 20px;"><span>Your Local Time</span></div>
+        <div id="clock" style="background-color: yellow; height: 50px; width: 120px; border-radius: 12px; display: flex; justify-content: center; align-items: center; color: black; font-size: 20px;"></div>
+    </div>
+</body>
+<script>
+    const clock=document.querySelector('#clock');
+    
+    setInterval(()=>{
+        let date =new Date();
+        clock.innerHTML=date.toLocaleTimeString();
+    },1000)
+</script>
+</html>
