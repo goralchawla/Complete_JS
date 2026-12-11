@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Goral Chawla</h1>
+    <button id="stop">Stop</button>
+</body>
+<script>
+    // setTimeout(function(){
+    //     console.log("Goral")
+    // },2000)
+
+
+    // const sayName=function(){
+    //     console.log("Goral")
+    // }
+
+    const replaceH1=function(){
+        document.querySelector('h1').innerHTML="Goral JS"
+    }
+
+
+    // setTimeout(sayName,2000)
+    const changeMe=setTimeout(replaceH1,2000)
+
+
+    document.querySelector("#stop").addEventListener('click',()=>{
+        clearTimeout(changeMe)
+        console.log("STOPPED")
+    })
+
+</script>
+</html>
