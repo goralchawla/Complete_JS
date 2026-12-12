@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+    const body=document.querySelector('body');
+    const div=document.createElement('div');
+    body.appendChild(div);
+    const requestUrl='https://api.github.com/users/goralchawla'
+    const xhr=new XMLHttpRequest()
+    xhr.open('GET',requestUrl)
+    xhr.onreadystatechange=function(){
+        console.log(xhr.readyState)
+        if (xhr.readyState===4) {
+            // const data=this.responseText
+            // console.log(typeof data);    -->String
+            // console.log(data.followers);   -->undefined
+
+            // const data=JSON.parse(this.responseText)    -->to convert it into object
+            // console.log(typeof data)
+            // console.log(data.followers)
+
+            const data=JSON.parse(this.responseText)
+            const url=data.avatar_url;
+            const img=document.createElement('img');
+            img.setAttribute('src',url);
+            div.appendChild(img)
+            const follower=data.followers;
+            const h1=document.createElement('h1')
+            h1.innerText=follower;
+            div.appendChild(h1)
+
+        }
+    }
+    xhr.send()
+</script>
+</html>
